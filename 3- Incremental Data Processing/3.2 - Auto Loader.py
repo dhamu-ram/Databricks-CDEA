@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md-sandbox
 # MAGIC
 # MAGIC <div  style="text-align: center; line-height: 0; padding-top: 9px;">
@@ -17,6 +21,8 @@
 
 # COMMAND ----------
 
+dataset_bookstore = '/Volumes/workspace/default/bookstore_dataset'
+checkpoints_bookstore = '/Volumes/workspace/default/bookstore_checkpoints'
 files = dbutils.fs.ls(f"{dataset_bookstore}/orders-raw")
 display(files)
 

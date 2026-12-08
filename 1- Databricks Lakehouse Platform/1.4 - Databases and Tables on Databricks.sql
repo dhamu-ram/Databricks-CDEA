@@ -10,8 +10,9 @@
 -- COMMAND ----------
 
 -- MAGIC %python
--- MAGIC dbutils.widgets.text("external_location", '<EXTERNAL-URL>/external_storage')
+-- MAGIC dbutils.widgets.text("external_location", '/databricks-datasets/external_storage')
 -- MAGIC external_location = dbutils.widgets.get("external_location")
+-- MAGIC print(external_location)
 
 -- COMMAND ----------
 
@@ -40,7 +41,7 @@ DESCRIBE EXTENDED managed_default
 
 CREATE TABLE external_default
   (width INT, length INT, height INT)
-LOCATION '${external_location}/external_default';
+LOCATION 'dbfs:/databricks-datasets/';
 
 INSERT INTO external_default
 VALUES (3 INT, 2 INT, 1 INT)
@@ -63,7 +64,7 @@ DROP TABLE managed_default
 
 -- MAGIC %python
 -- MAGIC # The underlying table directory is protected in Unity Catalog; therefore, this command cannot be executed.
--- MAGIC # display(dbutils.fs.ls('/path/to/managed_default'))
+-- MAGIC display(dbutils.fs.ls('dbfs:/databricks-datasets/'))
 
 -- COMMAND ----------
 
@@ -72,7 +73,7 @@ DROP TABLE external_default
 -- COMMAND ----------
 
 -- MAGIC %python
--- MAGIC display(dbutils.fs.ls(f'{external_location}/external_default'))
+-- MAGIC #display(dbutils.fs.ls(f'{external_location}/external_default'))
 
 -- COMMAND ----------
 
@@ -87,7 +88,7 @@ CREATE SCHEMA new_default
 
 USE SCHEMA new_default;
 
-CREATE TABLE managed_new_default
+CREATE OR REPLACE TABLE managed_new_default
   (width INT, length INT, height INT);
   
 INSERT INTO managed_new_default
@@ -95,9 +96,9 @@ VALUES (3 INT, 2 INT, 1 INT);
 
 -----------------------------------
 
-CREATE TABLE external_new_default
+CREATE OR REPLACE  TABLE external_new_default
   (width INT, length INT, height INT)
-LOCATION '${external_location}/external_new_default';
+LOCATION 'dbfs:/databricks-datasets/';
   
 INSERT INTO external_new_default
 VALUES (3 INT, 2 INT, 1 INT);

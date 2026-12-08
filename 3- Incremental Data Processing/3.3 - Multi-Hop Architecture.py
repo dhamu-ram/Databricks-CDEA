@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md-sandbox
 # MAGIC
 # MAGIC <div  style="text-align: center; line-height: 0; padding-top: 9px;">
@@ -66,6 +70,7 @@ display(orders_tmp_df, checkpointLocation = f"{checkpoints_bookstore}/tmp/orders
       .format("delta")
       .option("checkpointLocation", f"{checkpoints_bookstore}/orders_bronze")
       .outputMode("append")
+      .trigger(availableNow=True)
       .toTable("orders_bronze"))
 
 # COMMAND ----------
@@ -124,6 +129,7 @@ load_new_data()
       .format("delta")
       .option("checkpointLocation",  f"{checkpoints_bookstore}/orders_silver")
       .outputMode("append")
+      .trigger(availableNow=True)
       .toTable("orders_silver"))
 
 # COMMAND ----------

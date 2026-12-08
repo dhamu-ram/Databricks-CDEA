@@ -37,7 +37,7 @@ AS  SELECT *
 
 -- COMMAND ----------
 
-SELECT * FROM view_apple_phones;
+SELECT * FROM view_apple_phones order by year;
 
 -- COMMAND ----------
 

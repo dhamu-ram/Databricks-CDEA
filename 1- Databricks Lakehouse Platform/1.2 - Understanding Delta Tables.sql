@@ -10,7 +10,7 @@
 
 -- COMMAND ----------
 
-CREATE TABLE employees
+CREATE OR REPLACE TABLE employees
   (id INT, name STRING, salary DOUBLE);
 
 -- COMMAND ----------
@@ -48,7 +48,7 @@ VALUES
 
 -- COMMAND ----------
 
-SELECT * FROM employees
+SELECT * FROM employees order by id;
 
 -- COMMAND ----------
 
